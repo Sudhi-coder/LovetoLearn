@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Types Learning</title>
+    <style>
+        /* General body styling */
+        body {
+            background-color: #fce4ec;
+            color: black;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-family: 'Verdana', sans-serif;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* General section styling */
+        section {
+            margin: 30px auto;
+            width: 80%;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ff99e6;
+            box-shadow: 0 4px 8px rgba(255, 77, 148, 0.5);
+        }
+
+        /* Styling for Video Section */
+        iframe {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Styling for Summary Section */
+        #summary-slides {
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 300px;
+            margin: 10px;
+            padding: 20px;
+            background-color: #ff99e6;
+            border-radius: 10px;
+            color: #1a1a1a;
+        }
+
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        /* Quiz Section Styling */
+        .options {
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #1a1a1a;
+            color: pink;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #333333;
+            transform: scale(1.05);
+        }
+
+        #result-container {
+            display: none;
+        }
+
+        .party-poppers {
+            display: none;
+            width: 50px; /* Adjust size as needed */
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Video Section -->
+    <section id="video-section">
+        <h2>Watch This Video to Learn About Sentence Types</h2>
+        <iframe width="640" height="360" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" allowfullscreen></iframe>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary-section">
+        <h2>Summary of Sentence Types</h2>
+        <div id="summary-slides">
+            <div class="slide">
+                <h3>Declarative Sentences</h3>
+                <p>A declarative sentence makes a statement and ends with a period. It is the most common type of sentence.</p>
+                Example: The sky is blue.
+            </div>
+            <div class="slide">
+                <h3>Interrogative Sentences</h3>
+                <p>An interrogative sentence asks a question and ends with a question mark.</p>
+                Example: What time is it?
+            </div>
+            <div class="slide">
+                <h3>Imperative Sentences</h3>
+                <p>An imperative sentence gives a command or makes a request. It can end with a period or an exclamation mark.</p>
+                Example: Please sit down.
+            </div>
+            <div class="slide">
+                <h3>Exclamatory Sentences</h3>
+                <p>An exclamatory sentence expresses strong emotion and ends with an exclamation mark.</p>
+                Example: Wow, that's amazing!
+            </div>
+        </div>
+
+        <!-- Navigation buttons for summary slides -->
+        <div class="nav-buttons">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz-section">
+        <h2>Identify the Sentence Type</h2>
+
+        <div id="question-container">
+            <p id="question" style="font-size: 20px;"></p>
+            <div id="options" class="options">
+                <button onclick="checkAnswer('Declarative')">Declarative</button>
+                <button onclick="checkAnswer('Interrogative')">Interrogative</button>
+                <button onclick="checkAnswer('Imperative')">Imperative</button>
+                <button onclick="checkAnswer('Exclamatory')">Exclamatory</button>
+            </div>
+        </div>
+
+        <style>
+            /* ... other styles ... */
+        
+            #result-container {
+                display: none;
+                text-align: center; /* Center text and inline elements */
+            }
+        
+            .party-poppers {
+                display: block; /* Change to block for centering */
+                width: 200px; /* Adjust width as needed */
+                height: auto; /* Maintain aspect ratio */
+                margin: 10px auto; /* Center the image with automatic margins */
+            }
+        </style>
+        
+        <!-- Inside the result container -->
+        <div id="result-container">
+            <p id="result" style="font-size: 18px;"></p>
+            <img id="party-poppers" class="party-poppers" src="https://media.tenor.com/T1sBNd96qZ0AAAAM/cat-party.gif" alt="Party Poppers">
+            <button onclick="startQuiz()">Restart</button>
+        </div>
+         
+
+<script>
+    // Array of questions for the quiz game
+    const questions = [
+        { text: "The sky is blue.", type: "Declarative" },
+        { text: "What is your favorite color?", type: "Interrogative" },
+        { text: "Please close the door.", type: "Imperative" },
+        { text: "Wow! That’s amazing!", type: "Exclamatory" },
+        { text: "Can you help me with my homework?", type: "Interrogative" },
+        { text: "Sit down and listen carefully.", type: "Imperative" },
+        { text: "I finished my homework.", type: "Declarative" }
+    ];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+
+    // Start the quiz
+    function startQuiz() {
+        currentQuestion = 0;
+        correctAnswers = 0;
+        document.getElementById('question-container').style.display = 'block';
+        document.getElementById('result-container').style.display = 'none';
+        loadQuestion();
+    }
+
+    // Load the current question in the quiz
+    function loadQuestion() {
+        document.getElementById('question').textContent = questions[currentQuestion].text;
+    }
+
+    // Check if the selected answer is correct
+    function checkAnswer(answer) {
+        if (answer === questions[currentQuestion].type) {
+            correctAnswers++;
+        }
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    // Show the final result after completing the quiz
+    function showResult() {
+        let feedback;
+        const score = (correctAnswers / questions.length) * 100; // Calculate score percentage
+        if (correctAnswers === 7) {
+            feedback = "Excellent! You got all answers correct!";
+        } else if (correctAnswers >= 4) {
+            feedback = "Good job! You got " + correctAnswers + " out of 7 correct!";
+        } else {
+            feedback = "Keep practicing! You got " + correctAnswers + " out of 7 correct!";
+        }
+
+        document.getElementById('result').textContent = feedback;
+
+        // Show party poppers if score is above 50%
+        if (score > 50) {
+            document.getElementById('party-poppers').style.display = 'block';
+        } else {
+            document.getElementById('party-poppers').style.display = 'none';
+        }
+
+        document.getElementById('question-container').style.display = 'none';
+        document.getElementById('result-container').style.display = 'block';
+    }
+
+    window.onload = startQuiz;
+
+    // Summary slide navigation
+    let currentSlide = 0;
+    
+    function showSlide(index) {
+        const slides = document.getElementById('summary-slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        if (index >= totalSlides) {
+            currentSlide = 0;  // Loop back to the first slide
+        } else if (index < 0) {
+            currentSlide = totalSlides - 1;  // Go to the last slide
+        } else {
+            currentSlide = index;
+        }
+        slides.style.transform = 'translateX(' + (-currentSlide * 320) + 'px)';
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+</script>
+
+</body>
+</html>

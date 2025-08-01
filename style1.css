@@ -1,0 +1,167 @@
+/* General page styling */
+body {
+    background-color: #fce4ec; /* Pink background */
+    color: black; /* Black text for better contrast */
+    font-family: 'Arial', sans-serif; /* Clean, modern font */
+    margin: 0;
+    padding: 0;
+    text-align: center; /* Centering all text by default */
+}
+
+header {
+    margin-bottom: 30px; /* Space between header and content */
+}
+
+h1, h2 {
+    font-family: 'Verdana', sans-serif;
+    color: #1a1a1a; /* Black theme for headings */
+    margin-bottom: 20px;
+}
+
+section {
+    margin: 30px auto; /* Center each section vertically */
+    width: 80%; /* Limit section width for better readability */
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #ff99e6; /* Slightly lighter pink background for contrast */
+    box-shadow: 0 4px 8px white(255, 77, 148, 0.5); /* Pink shadow for depth */
+}
+
+/* Center the "Back to Home" button */
+.back-link {
+    display: inline-block;
+    background-color: #1a1a1a; /* Black button */
+    color: pink; /* Pink text */
+    padding: 12px 24px; /* Padding for button */
+    border-radius: 5px; /* Rounded corners */
+    font-size: 18px; /* Larger font for better visibility */
+    margin: 30px auto;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #333333; /* Darker black on hover */
+}
+
+/* Center video section */
+#video-section {
+    margin-bottom: 40px; /* Add space below video */
+}
+
+iframe {
+    border: none;
+    margin-bottom: 20px;
+}
+
+/* Updated summary block and slide styling */
+#summary-section {
+    margin: 30px auto;
+    width: 100%; /* Adjust to fit more slides */
+    max-width: 1000px; /* Maximum width for larger screens */
+    overflow: hidden; /* Hide overflow for sliding effect */
+}
+
+#summary-slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Smooth slide transition */
+    width: calc(400px * 4); /* Adjust for the number of slides */
+}
+
+.slide {
+    min-width: 400px; /* Increase slide width */
+    max-width: 600px; /* Limit max width for slides */
+    margin-right: 20px; /* Space between slides */
+    padding: 20px;
+    background-color: #fce4ec; /* Pink slide background */
+    border-radius: 10px;
+    color: black;
+    box-shadow: 0 4px 10px rgba(255, 77, 148, 0.5); /* Pink shadow for depth */
+}
+
+/* Buttons to move summary slides */
+button {
+    background-color: #1a1a1a; /* Black buttons */
+    color: pink;
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+button:hover {
+    background-color: #333333; /* Darker black on hover */
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Center the quiz containers */
+#present-game-container, #past-game-container, #future-game-container {
+    margin: 40px auto; /* Center quiz containers */
+    width: 80%;
+    padding: 20px;
+    background-color: #fce4ec; /* Light pink background for quizzes */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(255, 77, 148, 0.5); /* Pink shadow for depth */
+}
+
+/* Styling for quiz buttons */
+.quiz-btn {
+    display: inline-block;
+    background-color: #1a1a1a; /* Black background for buttons */
+    color: pink; /* Pink text */
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.quiz-btn:hover {
+    background-color: #333333; /* Darker black on hover */
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Centering quiz input fields and buttons */
+input[type="text"], button {
+    display: block;
+    margin: 10px auto;
+}
+
+/* Next Page Button */
+.next-page-btn {
+    display: inline-block;
+    background-color: #1a1a1a; /* Black background */
+    color: pink; /* Pink text */
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-size: 18px;
+    margin: 20px auto;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: max-content;
+}
+
+.next-page-btn:hover {
+    background-color: #333333; /* Darker black on hover */
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+    section {
+        width: 90%; /* More responsive for smaller screens */
+    }
+    .slide {
+        min-width: 200px;
+    }
+    iframe {
+        width: 100%;
+        height: auto;
+    }
+}

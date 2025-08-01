@@ -1,0 +1,124 @@
+/* General body styling */
+body {
+    background-color: #fce4ec; /* Light pink background */
+    color: black; /* Black text */
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: 'Verdana', sans-serif;
+    color: #1a1a1a; /* Dark text */
+    margin-bottom: 20px;
+}
+
+/* General section styling */
+section {
+    margin: 30px auto;
+    width: 80%;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #ff99e6; /* Lighter pink for section backgrounds */
+    box-shadow: 0 4px 8px rgba(255, 77, 148, 0.5); /* Pink shadow */
+}
+
+/* Styling for Video Section */
+#video-section iframe {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for iframe */
+    margin-bottom: 20px;
+}
+
+/* Styling for Summary Section */
+#summary-section {
+    background-color: #ffccf2; /* Light pink background for summary */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#summary-slides {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 300px;
+    margin: 10px;
+    padding: 20px;
+    background-color: #ff99e6; /* Matching section background */
+    border-radius: 10px;
+    color: #1a1a1a; /* Black text for readability */
+}
+
+button {
+    background-color: #1a1a1a; /* Black background */
+    color: pink; /* Pink text */
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+button:hover {
+    background-color: #333333; /* Darker black on hover */
+    transform: scale(1.05);
+}
+
+/* Styling for Quiz Section */
+#game-container {
+    background-color: #ff99e6; /* Change to the specified pink */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px #ff99e6(255, 77, 148, 0.5); /* Pink shadow */
+}
+
+.feedback {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* Question and result styling */
+.options {
+    margin-top: 20px;
+}
+
+img {
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: 600px;
+    height: 300px;
+}
+
+#result1, #result2, #result3, #result4, #result5,
+#result6, #result7, #result8, #result9, #result10 {
+    margin-top: 10px;
+}
+
+#final-score {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+/* Navigation links styling */
+a {
+    display: inline-block;
+    background-color: #1a1a1a; /* Black background */
+    color: pink; /* Pink text */
+    padding: 12px 24px;
+    margin: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #333333; /* Darker black on hover */
+}

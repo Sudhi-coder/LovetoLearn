@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    
+    <section id="video-section" style="margin-top: 20px;">
+        <h2>Watch This Video to Enhance Your Learning Continuous Tense</h2>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </section>
+
+
+               <!-- Summary Section -->
+<section id="summary-section">
+    <h2>Summary of Learning Objectives</h2>
+    <div id="summary-slides">
+        <div class="slide">
+            <h3>Present Continuous Tense</h3>
+            <p>The continuous tense shows an action that is, was, or will be in progress at a certain time. The continuous tense is formed with the verb ‘be’ + -ing form of the verb.
+
+                The Present continuous can be used to show an action which is happening at the time of speaking.Present continuous tense denotes actions/events that are already in progress while we speak about them
+                </p>
+                Example: I am having dinner at the moment. <br>
+                Children are going to school. <br> 
+                The boys are playing in the park. <br>
+                The baby is crying out loud. <br>
+
+        </div>
+
+        <div class="slide">
+            <h3>Past Continuous Tense</h3>
+           <p>The Past continuous can be used to show an action which was happening in the past. It is important to remember that the Past continuous is usually used to show an action which was happening when another action, which is usually shorter, happened at the same time, stopped the continuous action or started after the continuous action.
+            The past continuous is formed by using was/were + verb -ing. When to use to past continuous. The past continuous tense is used to express an action that was in progress in the past.
+            </p>
+            Example: I was having dinner when Sarah called me. <br>
+            I was walking along the beach when it started raining. <br>
+        </div>
+
+        <div class="slide">
+            <h3>Future Continuous Tense</h3>
+           <p>The Future continuous is used to show that an action will be happening at a time in the future.
+            I will be having dinner at my parents’ house tomorrow.The will + be + present participle construction always denotes the future continuous tense.</p>
+            Example: Tony will be running a marathon this Friday. <br>
+            Ted will be competing against Tony in the race. <br>
+             I will be watching Tony and Ted race. <br>
+        </div>
+
+       
+    </div>
+    
+    <button onclick="prevSlide()">Prev</button>
+    <button onclick="nextSlide()">Next</button>
+</section>
+
+    <script>
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            const slides = document.getElementById('summary-slides');
+            const totalSlides = document.querySelectorAll('.slide').length;
+            if (index >= totalSlides) {
+                currentSlide = 0;  // Loop back to the first slide
+            } else if (index < 0) {
+                currentSlide = totalSlides - 1;  // Go to the last slide
+            } else {
+                currentSlide = index;
+            }
+            slides.style.transform = 'translateX(' + (-currentSlide * 300) + 'px)';
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+    </script>
+
+<!-- Continuous Tense Game -->
+<section id="game-container">
+    <h2>Choose the Correct Answer</h2>
+    <div id="questions-area"></div>
+    <button id="submit-button" onclick="checkAllAnswers()">Submit All Answers</button>
+    <div class="feedback" id="feedback"></div>
+</section>
+
+<script>
+    // Continuous Tense Questions
+    const questions = [
+        {
+            text: "1. I ___ (to read) a book right now.",
+            options: ["am reading", "was reading", "will read"],
+            answer: "am reading",
+        },
+        {
+            text: "2. She ___ (to cook) dinner when I called her.",
+            options: ["is cooking", "was cooking", "will be cooking"],
+            answer: "was cooking",
+        },
+        {
+            text: "3. They ___ (to play) soccer tomorrow afternoon.",
+            options: ["are playing", "were playing", "will be playing"],
+            answer: "will be playing",
+        },
+        {
+            text: "4. He ___ (to write) a letter at this moment.",
+            options: ["is writing", "was writing", "writes"],
+            answer: "is writing",
+        },
+        {
+            text: "5. We ___ (to watch) a movie last night.",
+            options: ["are watching", "were watching", "will watch"],
+            answer: "were watching",
+        },
+        {
+            text: "6. You ___ (to study) for your exams next week.",
+            options: ["are studying", "were studying", "will be studying"],
+            answer: "will be studying",
+        },
+        {
+            text: "7. They ___ (to run) in the park right now.",
+            options: ["are running", "were running", "will run"],
+            answer: "are running",
+        },
+        {
+            text: "8. She ___ (to travel) to Europe last summer.",
+            options: ["is traveling", "was traveling", "will travel"],
+            answer: "was traveling",
+        },
+        {
+            text: "9. He ___ (to wait) for his friend at the café.",
+            options: ["is waiting", "was waiting", "will wait"],
+            answer: "is waiting",
+        },
+        {
+            text: "10. We ___ (to clean) the house when the guests arrived.",
+            options: ["are cleaning", "were cleaning", "will clean"],
+            answer: "were cleaning",
+        }
+    ];
+
+    function loadQuestions() {
+        const questionsArea = document.getElementById('questions-area');
+        questions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.innerHTML = `
+                <p>${question.text}</p>
+                ${question.options.map((option, i) => `
+                    <label>
+                        <input type="radio" name="question-${index}" value="${option}">
+                        ${option}
+                    </label><br>
+                `).join('')}
+            `;
+            questionsArea.appendChild(questionDiv);
+        });
+    }
+
+    function checkAllAnswers() {
+        const feedback = document.getElementById('feedback');
+        let correctCount = 0;
+        feedback.innerHTML = ''; // Clear previous feedback
+
+        questions.forEach((question, index) => {
+            const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+            const userAnswer = selectedOption ? selectedOption.value : "";
+            
+            if (userAnswer === question.answer) {
+                correctCount++;
+                feedback.innerHTML += `<p style="color: green;">Q${index + 1}: Correct!</p>`;
+            } else {
+                feedback.innerHTML += `<p style="color: red;">Q${index + 1}: Wrong! The correct answer is '${question.answer}'.</p>`;
+            }
+        });
+
+        correctAnswersQuiz1 = correctCount; // Store quiz 1 score
+        feedback.innerHTML += `<p>Your final score for Quiz 1 is ${correctCount} out of ${questions.length}.</p>`;
+    }
+
+    // Initialize the game
+    window.onload = loadQuestions;
+</script>
+
+<h1>What are they doing?</h1>
+
+<!-- Question 1 -->
+<div id="question1">
+    <p>Choose the correct option based on the image below:</p>
+    <img src="https://cdn.create.vista.com/api/media/small/10712717/stock-photo-song" alt="People Singing" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 1)">A) Singing</button>
+        <button onclick="checkAnswer('B', 1)">B) Dancing</button>
+        <button onclick="checkAnswer('C', 1)">C) Eating</button>
+    </div>
+</div>
+<div id="result1"></div>
+
+<!-- Question 2 -->
+<div id="question2">
+    <p>What are they doing?</p>
+    <img src="https://www.ausleisure.com.au/images/ausleisure/files/People_running_ASICS_1lr.jpg" alt="People Running" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 2)">A) Running</button>
+        <button onclick="checkAnswer('B', 2)">B) Swimming</button>
+        <button onclick="checkAnswer('C', 2)">C) Cycling</button>
+    </div>
+</div>
+<div id="result2"></div>
+
+<!-- Additional Question 3 -->
+<div id="question3">
+    <p>What are they doing?</p>
+    <img src="https://getairsports.com/wp-content/uploads/2020/02/CoupleCooking.jpeg" alt="People Cooking" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 3)">A) Cooking</button>
+        <button onclick="checkAnswer('B', 3)">B) Cleaning</button>
+        <button onclick="checkAnswer('C', 3)">C) Shopping</button>
+    </div>
+</div>
+<div id="result3"></div>
+
+<!-- Additional Question 4 -->
+<div id="question4">
+    <p>What are they doing?</p>
+    <img src="https://images.smiletemplates.com/uploads/screenshots/321/0000321613/powerpoint-template-450w.jpg" alt="People Reading" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 4)">A) Reading</button>
+        <button onclick="checkAnswer('B', 4)">B) Watching TV</button>
+        <button onclick="checkAnswer('C', 4)">C) Drawing</button>
+    </div>
+</div>
+<div id="result4"></div>
+
+<!-- Additional Question 5 -->
+<div id="question5">
+    <p>What are they doing?</p>
+    <img src="https://static9.depositphotos.com/1594308/1163/i/450/depositphotos_11635045-stock-photo-family-on-matress.jpg" alt="People Swimming" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 5)">A) Swimming</button>
+        <button onclick="checkAnswer('B', 5)">B) Singing</button>
+        <button onclick="checkAnswer('C', 5)">C) Playing</button>
+    </div>
+</div>
+<div id="result5"></div>
+
+<!-- Additional Question 6 -->
+<div id="question6">
+    <p>What are they doing?</p>
+    <img src="https://cdn.mos.cms.futurecdn.net/GiYxp8eYpUeHE88ArfJv6J.jpg" alt="People Dancing" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 6)">A) Dancing</button>
+        <button onclick="checkAnswer('B', 6)">B) Cooking</button>
+        <button onclick="checkAnswer('C', 6)">C) Running</button>
+    </div>
+</div>
+<div id="result6"></div>
+
+<!-- Additional Question 7 -->
+<div id="question7">
+    <p>What are they doing?</p>
+    <img src="https://media.istockphoto.com/id/1464444542/photo/business-persons-on-meeting-in-the-office.jpg?s=612x612&w=0&k=20&c=KzhGlb23NB1ROzy_phNsLsu8x9M59PMRdk3CRrGjjmQ=" alt="People Talking" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 7)">A) Talking</button>
+        <button onclick="checkAnswer('B', 7)">B) Writing</button>
+        <button onclick="checkAnswer('C', 7)">C) Sleeping</button>
+    </div>
+</div>
+<div id="result7"></div>
+
+<!-- Additional Question 8 -->
+<div id="question8">
+    <p>What are they doing?</p>
+    <img src="https://thumbs.dreamstime.com/b/guitarist-girl-play-music-guitar-beautiful-singer-guitarist-girl-play-music-guitar-beautiful-teenager-singer-musician-152958916.jpg" alt="People Playing Guitar" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 8)">A) Playing Guitar</button>
+        <button onclick="checkAnswer('B', 8)">B) Painting</button>
+        <button onclick="checkAnswer('C', 8)">C) Jumping</button>
+    </div>
+</div>
+<div id="result8"></div>
+
+<!-- Additional Question 9 -->
+<div id="question9">
+    <p>What are they doing?</p>
+    <img src="https://plus.unsplash.com/premium_photo-1683121271931-669e09a55414?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGVvcGxlJTIwc2hvcHBpbmd8ZW58MHx8MHx8fDA%3D" alt="People Shopping" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 9)">A) Shopping</button>
+        <button onclick="checkAnswer('B', 9)">B) Driving</button>
+        <button onclick="checkAnswer('C', 9)">C) Sleeping</button>
+    </div>
+</div>
+<div id="result9"></div>
+
+<!-- Additional Question 10 -->
+<div id="question10">
+    <p>What are they doing?</p>
+    <img src="https://www.globaltimes.cn/Portals/0/attachment/2022/2022-05-23/6d5704dd-998a-4849-acdb-92ba453e3d03.jpeg" alt="People Cycling" height="300" width="600">
+    <div class="options">
+        <button onclick="checkAnswer('A', 10)">A) Cycling</button>
+        <button onclick="checkAnswer('B', 10)">B) Jumping</button>
+        <button onclick="checkAnswer('C', 10)">C) Swimming</button>
+    </div>
+</div>
+<div id="result10"></div>
+
+<script>
+    let correctAnswersQuiz1 = 0;
+    let correctAnswersQuiz2 = 0;
+
+    function checkAnswer(option, questionNumber) {
+        const resultDiv = document.getElementById(`result${questionNumber}`);
+        
+        // Define correct answers for each question
+        const correctAnswers = {
+            1: 'A',
+            2: 'A',
+            3: 'A',
+            4: 'A',
+            5: 'A',
+            6: 'A',
+            7: 'A',
+            8: 'A',
+            9: 'A',
+            10: 'A'
+        };
+        
+        if (option === correctAnswers[questionNumber]) {
+            correctAnswersQuiz2++; // Increase quiz 2 score
+            resultDiv.innerHTML = '<p style="color: green;">Correct! Great job!</p>';
+        } else {
+            resultDiv.innerHTML = `<p style="color: red;">Wrong answer. The correct answer is '${correctAnswers[questionNumber]}'.</p>`;
+        }
+    }
+
+    function displayTotalScore() {
+        const totalScore = correctAnswersQuiz1 + correctAnswersQuiz2;
+        const totalPossible = questions.length + Object.keys(correctAnswers).length;
+        const finalScoreDiv = document.getElementById('final-score');
+
+        finalScoreDiv.innerHTML = `<p>Your total score is ${totalScore} out of ${totalPossible}.</p>`;
+        finalScoreDiv.innerHTML += `<p>Great job for completing both quizzes! Keep practicing!</p>`;
+    }
+</script>
+
+<!-- Submit Total Score Button -->
+<button onclick="displayTotalScore()">Submit Total Score</button>
+<div id="final-score"></div>
+
+
+<a href="index.html">Previous page</a>
+<a href="index2.html">Next page</a>
+
+</body>
+</html>

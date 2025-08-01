@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Pattern Matching Game</title>
+    <style>
+        /* General body styling */
+        body {
+            background-color: #fce4ec;
+            color: black;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-family: 'Verdana', sans-serif;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* General section styling */
+        section {
+            margin: 30px auto;
+            width: 80%;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ff99e6;
+            box-shadow: 0 4px 8px rgba(255, 77, 148, 0.5);
+        }
+
+        /* Styling for Video Section */
+        iframe {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Styling for Summary Section */
+        #summary-section {
+            background-color: #ffccf2; /* Light pink background for summary */
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #summary-slides {
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 300px;
+            margin: 10px;
+            padding: 20px;
+            background-color: #ff99e6; /* Matching section background */
+            border-radius: 10px;
+            color: #1a1a1a; /* Black text for readability */
+        }
+
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        /* Matching Game Styling */
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .sentence-part {
+            border: 2px dashed #1a1a1a;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            cursor: pointer;
+            background-color: #ffffff;
+        }
+
+        .match-area {
+            border: 2px solid #1a1a1a;
+            border-radius: 5px;
+            width: 200px;
+            height: 100px;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffccff;
+        }
+
+        button {
+            background-color: #1a1a1a;
+            color: pink;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #333333;
+            transform: scale(1.05);
+        }
+
+        #score {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Video Section -->
+    <section id="video-section">
+        <h2>Watch This Video to Learn About Sentence Patterns</h2>
+        <iframe width="640" height="360" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" allowfullscreen></iframe>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary-section">
+        <h2>Summary of Sentence Patterns</h2>
+        <div id="summary-slides">
+            <div class="slide">
+                <h3>Simple Sentence</h3>
+                <p>A simple sentence consists of a subject and a verb. A simple sentence is a short sentence consisting of a subject and a predicate. In other words, it can be said that a simple sentence is one main clause. It can also be a combination of a phrase and a clause.</p>
+            </div>
+            <div class="slide">
+                <h3>Compound Sentence</h3>
+                <p>A compound sentence consists of two independent clauses joined by a conjunction.A compound sentence is a sentence that has more than one main clause. It should have at least two main clauses and they can be combined using a coordinating conjunction or a conjunctive adverb.</p>
+            </div>
+            <div class="slide">
+                <h3>Complex Sentence</h3>
+                <p>A complex sentence consists of an independent clause and one or more dependent clauses. a complex sentence should have a main clause and a subordinate clause. The two clauses can be combined using a subordinating conjunction or a correlative conjunction.</p>
+            </div>
+            <div class="slide">
+                <h3>Compound-Complex Sentence</h3>
+                <p>A compound-complex sentence consists of two or more independent clauses and one or more dependent clauses.A compound-complex sentence is comprised of at least two independent clauses and one or more dependent clauses. Example: Though Mitchell prefers watching romantic films, he rented the latest spy thriller, and he enjoyed it very much.
+                </p>
+            </div>
+        </div>
+
+        <!-- Navigation buttons for summary slides -->
+        <div class="nav-buttons">
+            <button onclick="prevSlide()">Previous</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+    </section>
+
+    <!-- Matching Game Section -->
+    <section id="game-section">
+        <h2>Match the Sentence Parts</h2>
+        <div id="game-container">
+            <!-- Question 1 -->
+            <div>
+                <div class="sentence-part">The cat slept</div>
+                <input type="text" id="answer1" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">because it was tired</div>
+            </div>
+            <button onclick="checkMatch('answer1', 'The cat slept because it was tired')">Check Match 1</button>
+
+            <!-- Question 2 -->
+            <div>
+                <div class="sentence-part">The children played outside</div>
+                <input type="text" id="answer2" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">after finishing their homework</div>
+            </div>
+            <button onclick="checkMatch('answer2', 'The children played outside after finishing their homework')">Check Match 2</button>
+
+            <!-- Question 3 -->
+            <div>
+                <div class="sentence-part">She loves to read books</div>
+                <input type="text" id="answer3" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">when she has free time</div>
+            </div>
+            <button onclick="checkMatch('answer3', 'She loves to read books when she has free time')">Check Match 3</button>
+
+            <!-- Question 4 -->
+            <div>
+                <div class="sentence-part">The teacher explained the lesson</div>
+                <input type="text" id="answer4" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">and the students took notes</div>
+            </div>
+            <button onclick="checkMatch('answer4', 'The teacher explained the lesson and the students took notes')">Check Match 4</button>
+
+            <!-- Question 5 -->
+            <div>
+                <div class="sentence-part">The dog barked loudly</div>
+                <input type="text" id="answer5" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">while the sun was shining</div>
+            </div>
+            <button onclick="checkMatch('answer5', 'The dog barked loudly while the sun was shining')">Check Match 5</button>
+
+            <!-- Question 6 -->
+            <div>
+                <div class="sentence-part">They went to the park</div>
+                <input type="text" id="answer6" placeholder="Type your answer here">
+            </div>
+            <div>
+                <div class="sentence-part">to enjoy the sunny weather</div>
+            </div>
+            <button onclick="checkMatch('answer6', 'They went to the park to enjoy the sunny weather')">Check Match 6</button>
+
+            <div id="score">Score: <span id="scoreValue">0</span></div>
+        </div>
+    </section>
+
+<script>
+    // Summary slide navigation
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        const slides = document.getElementById('summary-slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        if (index >= totalSlides) {
+            currentSlide = 0;  // Loop back to the first slide
+        } else if (index < 0) {
+            currentSlide = totalSlides - 1;  // Go to the last slide
+        } else {
+            currentSlide = index;
+        }
+        slides.style.transform = 'translateX(' + (-currentSlide * 320) + 'px)';
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // Score variable
+    let score = 0;
+
+    function checkMatch(answerId, correctMatch) {
+        const userAnswer = document.getElementById(answerId).value.trim();
+        if (userAnswer === correctMatch) {
+            score++;
+            alert("Correct match!");
+        } else {
+            alert("Incorrect match. Try again!");
+        }
+        document.getElementById(answerId).value = ''; // Clear input after checking
+        document.getElementById('scoreValue').innerText = score; // Update score display
+    }
+</script>
+
+</body>
+</html>

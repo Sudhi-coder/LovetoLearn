@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style4.css">
+
+</head>
+<body>
+        
+     <!-- Video Section -->
+     <section id="video-section" style="margin-top: 20px;">
+        <h2>Watch This Video to Enhance Your Learning in Perfect Continuous Tense</h2>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </section>
+
+    <section id="summary-section">
+        <h2>Summary of Learning Objectives</h2>
+        <div id="summary-slides">
+            <div class="slide active">
+                <h3>Present Perfect Continuous Tense</h3>
+                <p>Use the present perfect continuous when discussing an ongoing action that started in the past or an action that started in the past and is finished but still affects the present. The structure for using the present perfect continuous is subject + have/has + been + verb (-ing).</p>
+                I have been living in this house for 40 years. <br>
+I have been climbing up this mountain for over two hours. <br>
+I have been waiting for you since 10 am. <br>
+I've been thinking about you since you called. <br>
+He's been singing for two hours. <br>
+            </div>
+
+            <div class="slide">
+                <h3>Past Perfect Continuous Tense</h3>
+                <p>The past perfect continuous tense is used to describe an action that began in the past, continued in the past, and ended at a specific point in the past. The formula for the past perfect continuous tense is "had been" plus the present participle of the verb: 
+                    Had been: The past perfect of the verb "to be" 
+                    Present participle: The root form of the verb plus "-ing" </p>
+                I had completed my assignment before everyone else even started <br>
+                Had you been waiting long before the taxi arrived? <br>
+            </div>
+
+            <div class="slide">
+                <h3>Future Perfect Continuous Tense</h3>
+                <p>The future perfect continuous tense is a verb tense used to describe an action that will continue until a specific point in the future. It's also known as the future perfect progressive tense. Structure
+                    Will/shall + have + been + the verb's present participle (verb root + -ing).To state that a future action will happen over a period of time before some other future event interrupts it</p>
+                    I will be writing the letter tomorrow. <br>
+The baby will be playing the whole night. <br>
+I will be helping my mother to make breakfast. <br>
+Sheldon will be eating the cake later. <br>
+Penny will be running the marathon tomorrow. <br>
+She will be taking her dog for a walk. <br>
+            </div>
+        </div>
+        
+        <button onclick="prevSlide()">Prev</button>
+        <button onclick="nextSlide()">Next</button>
+    </section>
+
+<script>
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        const slides = document.getElementById('summary-slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        if (index >= totalSlides) {
+            currentSlide = 0;  // Loop back to the first slide
+        } else if (index < 0) {
+            currentSlide = totalSlides - 1;  // Go to the last slide
+        } else {
+            currentSlide = index;
+        }
+        slides.style.transform = 'translateX(' + (-currentSlide * 100) + '%)'; // Adjusting to 100% for full slide effect
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+</script>
+
+<div class="container">
+    <h1>Tense Quiz Game</h1>
+    
+    <!-- Question 1 -->
+    <div class="question">
+        <p>1. He _______ (work) here for three years by the time he leaves next month. (Future Perfect Continuous)</p>
+        <select id="answer1">
+            <option value="will have been working">will have been working</option>
+            <option value="will be working">will be working</option>
+            <option value="will have worked">will have worked</option>
+        </select>
+    </div>
+    
+    <!-- Question 2 -->
+    <div class="question">
+        <p>2. They _______ (study) for two hours before you arrived. (Past Perfect Continuous)</p>
+        <select id="answer2">
+            <option value="have been studying">have been studying</option>
+            <option value="had been studying">had been studying</option>
+            <option value="were studying">were studying</option>
+        </select>
+    </div>
+    
+    <!-- Question 3 -->
+    <div class="question">
+        <p>3. She _______ (learn) English for five years now. (Present Perfect Continuous)</p>
+        <select id="answer3">
+            <option value="had been learning">had been learning</option>
+            <option value="has been learning">has been learning</option>
+            <option value="is learning">is learning</option>
+        </select>
+    </div>
+    
+    <!-- Additional Questions -->
+    <!-- Question 4 -->
+    <div class="question">
+        <p>4. By next year, we _______ (live) in this city for a decade. (Future Perfect Continuous)</p>
+        <select id="answer4">
+            <option value="will have been living">will have been living</option>
+            <option value="will be living">will be living</option>
+            <option value="have been living">have been living</option>
+        </select>
+    </div>
+    
+    <!-- Question 5 -->
+    <div class="question">
+        <p>5. I _______ (work) on the project for hours before he helped me. (Past Perfect Continuous)</p>
+        <select id="answer5">
+            <option value="have been working">have been working</option>
+            <option value="had been working">had been working</option>
+            <option value="was working">was working</option>
+        </select>
+    </div>
+    
+    <!-- Question 6 -->
+    <div class="question">
+        <p>6. He _______ (wait) for his friend since 3 PM. (Present Perfect Continuous)</p>
+        <select id="answer6">
+            <option value="has been waiting">has been waiting</option>
+            <option value="had been waiting">had been waiting</option>
+            <option value="is waiting">is waiting</option>
+        </select>
+    </div>
+    
+    <!-- Question 7 -->
+    <div class="question">
+        <p>7. By the time they arrive, she _______ (exercise) for over an hour. (Future Perfect Continuous)</p>
+        <select id="answer7">
+            <option value="will have been exercising">will have been exercising</option>
+            <option value="will be exercising">will be exercising</option>
+            <option value="had been exercising">had been exercising</option>
+        </select>
+    </div>
+    
+    <button onclick="checkAnswers()">Submit Answers</button>
+    <div class="result" id="result"></div>
+    <div class="motivational" id="motivational"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        var answers = [
+            { answer: "will have been working", id: "answer1" },
+            { answer: "had been studying", id: "answer2" },
+            { answer: "has been learning", id: "answer3" },
+            { answer: "will have been living", id: "answer4" },
+            { answer: "had been working", id: "answer5" },
+            { answer: "has been waiting", id: "answer6" },
+            { answer: "will have been exercising", id: "answer7" }
+        ];
+
+        var resultText = "";
+        var correctAnswers = 0;
+
+        answers.forEach(function(item, index) {
+            var userAnswer = document.getElementById(item.id).value;
+            if (userAnswer === item.answer) {
+                resultText += `<p class='correct'>${index + 1}. Correct! The answer is '${item.answer}'.</p>`;
+                correctAnswers++;
+            } else {
+                resultText += `<p class='incorrect'>${index + 1}. Incorrect. The correct answer is '${item.answer}'.</p>`;
+            }
+        });
+
+        resultText += `<p>You got ${correctAnswers} out of 7 correct.</p>`;
+        document.getElementById("result").innerHTML = resultText;
+
+        // Motivating feedback based on the number of correct answers
+        var motivationalMessage = "";
+        if (correctAnswers === 7) {
+            motivationalMessage = "Amazing! You nailed it all! Keep up the awesome work!";
+        } else if (correctAnswers >= 5) {
+            motivationalMessage = "Great job! You're really getting the hang of it. Just a bit more practice and you'll ace it!";
+        } else if (correctAnswers >= 3) {
+            motivationalMessage = "Good effort! You're on the right track. Keep practicing and you'll get there!";
+        } else {
+            motivationalMessage = "Don't give up! Every mistake is a step closer to mastering the tenses. Keep practicing!";
+        }
+
+        document.getElementById("motivational").innerHTML = motivationalMessage;
+    }
+</script>
+
+<a href="index2.html">Previous page</a>
+</body>
+</html>

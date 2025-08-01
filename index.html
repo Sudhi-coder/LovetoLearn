@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LovetoLearn</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <header>
+        <h1>Welcome to the Grammar Learning Page</h1>
+        <p>Explore various grammar concepts to enhance your English skills. Click on any concept to learn more.</p>
+    </header>
+
+    <h1>GO AHEAD</h1>
+
+    <div class="slideshow-container">
+        <img src="https://t3.ftcdn.net/jpg/02/20/21/40/360_F_220214030_D3P5eFfXvY8pz8SEhPeQh27xvbJ1jX1n.jpg" class="slide active" alt="Image 1" height="300" width="300">
+        <img src="https://media.istockphoto.com/id/1320882544/photo/glowing-light-bulb-and-book-or-text-book-with-futuristic-icon-self-learning-or-education.jpg?s=612x612&w=0&k=20&c=1fCGnLilpVhM1rw2DKgtTcujYezmelfPFYPB4dyhuuk=" class="slide" alt="Image 2" height="300" width="300">
+        <img src="https://play-lh.googleusercontent.com/txDfVLGvttg0PBSPDiXmlq4BKNT5YgZ_pKHMhPq8zYyQmBAzzIr7_eVkN2OwLs-ARcQ" class="slide" alt="Image 3" height="300" width="300">
+        <img src="https://static.vecteezy.com/system/resources/previews/001/761/021/non_2x/we-can-do-it-message-with-people-together-vector.jpg" class="slide" alt="Image 4" height="300" width="300">
+
+        <!-- Previous and Next buttons -->
+        <a class="prev" onclick="moveSlides(-1)">&#10094;</a>
+        <a class="next" onclick="moveSlides(1)">&#10095;</a>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+
+        function moveSlides(n) {
+            const slides = document.getElementsByClassName("slide");
+            slides[slideIndex].classList.remove("active");  // Hide the current image
+            slideIndex = (slideIndex + n + slides.length) % slides.length;  // Calculate next slide
+            slides[slideIndex].classList.add("active");  // Show the next image
+        }
+
+        // Automatically move to the next slide every 5 seconds (optional)
+        setInterval(function() {
+            moveSlides(1);
+        }, 5000);
+    </script>
+
+
+    <section>
+        <h2><a href="index1.html">Tenses</a></h2>
+        <p>Learn about present, past, and future tenses, and how they are used in English.</p>
+    </section>
+
+    <section>
+        <h2><a href="index4.html">Sentence Types</a></h2>
+        <p>Discover the different types of sentences, including declarative, interrogative, imperative, and exclamatory sentences.</p>
+    </section>
+
+    <section>
+        <h2><a href="index5.html">Sentence Patterns</a></h2>
+        <p>Understand common sentence structures and patterns used in English writing and speaking.</p>
+    </section>
+
+    <section>
+        <h2><a href="index2.html">Active and Passive Voice</a></h2>
+        <p>Learn the difference between active and passive voice, and how to use them properly in sentences.</p>
+    </section>
+
+    <section>
+        <h2><a href="index3.html">Abbreviations</a></h2>
+        <p>Find out how abbreviations, acronyms, and initialisms are used to shorten words and phrases in English.</p>
+    </section>
+
+    <section>
+        <h2><a href="idioms.html">Idioms</a></h2>
+        <p>Explore common idioms and expressions used in everyday English conversations.</p>
+    </section>
+
+</body>
+</html>

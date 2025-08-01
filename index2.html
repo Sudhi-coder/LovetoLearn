@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    
+     <!-- Video Section -->
+     <section id="video-section" style="margin-top: 20px;">
+        <h2>Watch This Video to Enhance Your Learning in Perfect Tense</h2>
+        <iframe width="640" height="360" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </section>
+
+
+                       <!-- Summary Section -->
+<section id="summary-section">
+    <h2>Summary of Learning Objectives</h2>
+    <div id="summary-slides">
+        <div class="slide">
+            <h3>Present Perfect Tense</h3>
+            <p>The present perfect of any verb is composed of two elements : the appropriate form of the auxiliary verb to have (present tense), plus the past participle of the main verb. The past participle of a regular verb is base+ed,</p>
+            e.g. played <br>
+             arrived <br>
+              looked <br>
+        </div>
+
+        <div class="slide">
+            <h3>Past Perfect Tense</h3>
+           <p>The past perfect tense is a verb form used to refer to a past action that occurred before another past action. The past perfect is formed using “had” along with the past participle of the main verb</p>
+           Example: I had finished the work. <br>
+            She had gone. <br>
+        </div>
+
+        <div class="slide">
+            <h3>Future Perfect Tense</h3>
+           <p>We use the future perfect simple (will/won't have + past participle) to talk about something that will be completed before a specific time in the future</p>
+           Example:The guests are coming at 8 p.m. <br>
+           I'll have finished cooking by then. <br>
+            On 9 October we'll have been married for 50 years. <br>
+        </div>
+
+       
+    </div>
+    
+        <script>
+            let currentSlide = 0;
+    
+            function showSlide(index) {
+                const slides = document.getElementById('summary-slides');
+                const totalSlides = document.querySelectorAll('.slide').length;
+                if (index >= totalSlides) {
+                    currentSlide = 0;  // Loop back to the first slide
+                } else if (index < 0) {
+                    currentSlide = totalSlides - 1;  // Go to the last slide
+                } else {
+                    currentSlide = index;
+                }
+                slides.style.transform = 'translateX(' + (-currentSlide * 300) + 'px)';
+            }
+    
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+    
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+        </script>
+
+<!-- Present Perfect Tense Section -->
+<section id="present-perfect-section">
+    <h2>Present Perfect Tense</h2>
+    <div id="present-perfect-questions"></div>
+</section>
+
+<!-- Past Perfect Tense Section -->
+<section id="past-perfect-section">
+    <h2>Past Perfect Tense</h2>
+    <div id="past-perfect-questions"></div>
+</section>
+
+<!-- Future Perfect Tense Section -->
+<section id="future-perfect-section">
+    <h2>Future Perfect Tense</h2>
+    <div id="future-perfect-questions"></div>
+</section>
+
+<button id="submit-button" onclick="checkAllAnswers()">Submit All Answers</button>
+<div class="feedback" id="feedback"></div>
+
+<script>
+    // Questions for Present Perfect, Past Perfect, and Future Perfect Tenses
+    const presentPerfectQuestions = [
+        {
+            text: "1. I ___ (to complete) my homework.",
+            options: ["have completed", "had completed", "will have completed"],
+            answer: "have completed",
+        },
+        {
+            text: "2. She ___ (to visit) Paris before.",
+            options: ["have visited", "has visited", "will have visited"],
+            answer: "has visited",
+        },
+        {
+            text: "3. They ___ (to go) to the park many times.",
+            options: ["have gone", "had gone", "will have gone"],
+            answer: "have gone",
+        }
+    ];
+
+    const pastPerfectQuestions = [
+        {
+            text: "1. By the time I arrived, they ___ (to leave).",
+            options: ["have left", "had left", "will have left"],
+            answer: "had left",
+        },
+        {
+            text: "2. She ___ (to finish) her dinner before I called.",
+            options: ["have finished", "had finished", "will have finished"],
+            answer: "had finished",
+        },
+        {
+            text: "3. He ___ (to work) at the company for five years before he quit.",
+            options: ["have worked", "had worked", "will have worked"],
+            answer: "had worked",
+        }
+    ];
+
+    const futurePerfectQuestions = [
+        {
+            text: "1. By next year, I ___ (to complete) my degree.",
+            options: ["have completed", "had completed", "will have completed"],
+            answer: "will have completed",
+        },
+        {
+            text: "2. She ___ (to finish) the project by the time the deadline arrives.",
+            options: ["have finished", "had finished", "will have finished"],
+            answer: "will have finished",
+        },
+        {
+            text: "3. They ___ (to travel) the world by the end of the year.",
+            options: ["have traveled", "had traveled", "will have traveled"],
+            answer: "will have traveled",
+        }
+    ];
+
+    // Load questions into respective sections
+    function loadQuestions() {
+        const presentPerfectArea = document.getElementById('present-perfect-questions');
+        const pastPerfectArea = document.getElementById('past-perfect-questions');
+        const futurePerfectArea = document.getElementById('future-perfect-questions');
+
+        presentPerfectQuestions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.innerHTML = `
+                <p>${question.text}</p>
+                ${question.options.map((option, i) => `
+                    <label>
+                        <input type="radio" name="present-perfect-${index}" value="${option}">
+                        ${option}
+                    </label><br>
+                `).join('')}
+            `;
+            presentPerfectArea.appendChild(questionDiv);
+        });
+
+        pastPerfectQuestions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.innerHTML = `
+                <p>${question.text}</p>
+                ${question.options.map((option, i) => `
+                    <label>
+                        <input type="radio" name="past-perfect-${index}" value="${option}">
+                        ${option}
+                    </label><br>
+                `).join('')}
+            `;
+            pastPerfectArea.appendChild(questionDiv);
+        });
+
+        futurePerfectQuestions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.innerHTML = `
+                <p>${question.text}</p>
+                ${question.options.map((option, i) => `
+                    <label>
+                        <input type="radio" name="future-perfect-${index}" value="${option}">
+                        ${option}
+                    </label><br>
+                `).join('')}
+            `;
+            futurePerfectArea.appendChild(questionDiv);
+        });
+    }
+
+    // Function to check all answers and give feedback
+    function checkAllAnswers() {
+        const feedback = document.getElementById('feedback');
+        let correctCount = 0;
+        feedback.innerHTML = ''; // Clear previous feedback
+
+        function checkAnswers(questions, type) {
+            questions.forEach((question, index) => {
+                const selectedOption = document.querySelector(`input[name="${type}-${index}"]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value : "";
+
+                if (userAnswer === question.answer) {
+                    correctCount++;
+                    feedback.innerHTML += `<p style="color: green;">${type.replace("-", " ")} Q${index + 1}: Correct!</p>`;
+                } else {
+                    feedback.innerHTML += `<p style="color: red;">${type.replace("-", " ")} Q${index + 1}: Wrong! The correct answer is '${question.answer}'.</p>`;
+                }
+            });
+        }
+
+        checkAnswers(presentPerfectQuestions, 'present-perfect');
+        checkAnswers(pastPerfectQuestions, 'past-perfect');
+        checkAnswers(futurePerfectQuestions, 'future-perfect');
+
+        const totalQuestions = presentPerfectQuestions.length + pastPerfectQuestions.length + futurePerfectQuestions.length;
+        feedback.innerHTML += `<p>Your final score is ${correctCount} out of ${totalQuestions}.</p>`;
+
+        // Display party poppers for more than 50% score
+        if (correctCount > totalQuestions / 2) {
+            feedback.innerHTML += `<img src="https://media.tenor.com/T1sBNd96qZ0AAAAM/cat-party.gif" alt="Party Poppers" style="width: 200px;">`;
+        }
+
+        feedback.innerHTML += `<p style="color: blue;">Great job for participating! Keep practicing!</p>`; // Positive feedback
+    }
+
+    // Initialize the game
+    window.onload = loadQuestions;
+</script>
+
+
+<a href="index1.html">Previous page</a>
+<a href="index3.html">next page</a>
+</body>
+</html>
